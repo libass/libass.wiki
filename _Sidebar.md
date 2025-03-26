@@ -7,6 +7,7 @@
  - [libass' ASS Extensions](https://github.com/libass/libass/wiki/Libass'-ASS-Extensions)
  - [Projects using libass](https://github.com/libass/libass/wiki/Projects-using-libass)
  - [SSA Version History](https://github.com/libass/libass/wiki/SSA-Version-History)
+ - [Incremental ASS extension implementation prospects](https://github.com/libass/libass/wiki/Incremental-ASS-extension-implementation-prospects)
 
 ## libass development
 
