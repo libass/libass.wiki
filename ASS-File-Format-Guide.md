@@ -25,7 +25,7 @@ New files SHOULD be created in the ASS (v4+) format at the moment.
 ## Preface: Other Format Guides/Specification
 
 Another document commonly referred to as a documentation on or even “specification” of ASS
-is: [http://moodub.free.fr/video/ass-specs.doc](http://moodub.free.fr/video/ass-specs.doc)
+is: [http://moodub.free.fr/video/ass-specs.doc](http://moodub.free.fr/video/ass-specs.doc). The [original doc](https://web.archive.org/web/20030416225340/http://www.eswat.demon.co.uk/downloads/format.zip) could be found on [Internet Archive](https://web.archive.org/web/20030603235926/http://www.eswat.demon.co.uk/substation.html).
 
 However, this is just a crude early sketch plastered on top of the original
 Sub Station Alpha v4 documentation. The actual authoritative implementation of ASS later
