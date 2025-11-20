@@ -13,7 +13,7 @@
 | `\xblur`, `\yblur` | Easy (add syntax to control existing functionality) | Easy (add syntax to control existing functionality) | Easy add-on to anamorphic `\blur` |
 | Camera distance override tag | Easy (add syntax to control existing functionality) | Easy (add syntax to control existing functionality) | Easy (add syntax to control existing functionality) |
 | Some way to include literal `{` in text | Easy (needs an agreed-upon syntax); `\{` shipped but incompatible with including literal `\` in text | Easy (needs an agreed-upon syntax) | Easy (needs an agreed-upon syntax) |
-| Some way to include literal HTML in text | HTML override tags not supported, always rendered literally | Easy (needs an agreed-upon syntax) | Easy (needs an agreed-upon syntax) |
+| Some way to include literal HTML in text | HTML override tags not supported, always rendered literally | Insert `{}` after `<` | Insert `{}` after `<` |
 | `\be` scaling | [Bitrotten branch exists](https://github.com/libass/libass/issues/407#issuecomment-651420225) for implementation, needs rebase & assembler code | libass branch port (currently, `\be` is scaled poorly) | libass branch port (currently, `\be` is not scaled) |
 | `\be` with an explicit scale parameter | Easy add-on to `\be` scaling | Easy add-on to `\be` scaling | Easy add-on to `\be` scaling |
 | Explicit enabling of kerning + ligatures | Whole-file control shipped: `Kerning: yes`, ligatures always on | [WIP commit exists](https://github.com/astiob/xy-VSFilter/commit/complex-shaping) for implementation | xy-VSFilter commit port |
