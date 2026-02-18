@@ -25,7 +25,8 @@
    * Use the release notes from the commit message body and the text added to `Changelog` as the description.
 9. [ ] Sign the tarballs using the same key to create `.asc` signature files. Examples for a single file:
     - **sequoia**: `sq sign --signature-file libass-_version_.tar.gz.asc libass-_version_.tar.gz`; if needed select key with `--signer key_id`
-    - **gnupg:** `gpg -ab libass-_version_.tar.gz`; if needed select key with `--local-user key_id`
+    - **gnupg up to 2.4.x:** `gpg -ab libass-_version_.tar.gz`; if needed select key with `--local-user key_id`
+    - **gnupg ≥ 2.5:** `gpg --rfc4880 -ab libass-_version_.tar.gz`; if needed select key with `--local-user key_id`
 10. [ ] Push the release commit and the tag to GitHub.
 11. [ ] Make a [release on GitHub](https://github.com/libass/libass/releases) (a draft can be started ahead of time):
     * Use “Release _version_” as the title.
