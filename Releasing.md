@@ -23,7 +23,9 @@
 8. [ ] Tag the release commit with the new public version number using a signed tag object (`git tag -s`):
    * Use “libass _version_” as the tag object’s subject line.
    * Use the release notes from the commit message body and the text added to `Changelog` as the description.
-9. [ ] Sign the tarballs using the same key to create `.asc` signature files: <code>gpg -ab libass-_version_.tar.gz && gpg -ab libass-_version_.tar.xz</code>
+9. [ ] Sign the tarballs using the same key to create `.asc` signature files. Examples for a single file:
+    - **sequoia**: `sq sign --signature-file libass-_version_.tar.gz.asc libass-_version_.tar.gz`; if needed select key with `--signer key_id`
+    - **gnupg:** `gpg -ab libass-_version_.tar.gz`; if needed select key with `--local-user key_id`
 10. [ ] Push the release commit and the tag to GitHub.
 11. [ ] Make a [release on GitHub](https://github.com/libass/libass/releases) (a draft can be started ahead of time):
     * Use “Release _version_” as the title.
