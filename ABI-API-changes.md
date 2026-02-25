@@ -25,7 +25,15 @@ Tracking pending ABI/API changes which aren't worth a break on their own and a "
  - change how `ass_set_font_scale` is applied by default. Currently its default is to affect all events and there’s `ASS_OVERRIDE_BIT_SELECTIVE_FONT_SCALE` to apply it only to events looking like regular dialogue. This is unlikely to be desired and inconsistent with what we do for style overrides. Thus either fully match style overrides and only apply selectively/fully when enabled with `ASS_OVERRIDE_BIT_SELECTIVE_FONT_SCALE(_FULL)`, or apply selectively by default and provide `ASS_OVERRIDE_BIT_SELECTIVE_FONT_SCALE_FULL` to apply unconditionally.
 to apply either selectively by default, or fully match `ass_set_style_overrides`
  - make calling `set_storage_size` mandatory requiring an explicit opt-out via `0, 0` and if not called fail like for unset frame size to avoid accidental ASS incompatibilities
- - support RGB output to (ease) support(ing) colour glyphs (see [issue #381](https://github.com/libass/libass/issues/381))
-   *(But how should the glyph's colour interact with colours specified by ASS? They are not supported by VSFilter)*
+ - set up rendering result to allow:
+   - distinction between typeset and dialogue images
+   - whether an individual `ASS_Image` should be blended onto the (unscaled) video, or after scaling onto the display frame
+   - future HDR content with higher bit depth
+   - support RGB output to (ease) support(ing) colour glyphs (see [issue #381](https://github.com/libass/libass/issues/381))
+       *(But how should the glyph's colour interact with colours specified by ASS? They are not supported by VSFilter)*
  - reconsider memory fonts being in `ASS_Library` *(all other font stuff in in the renderer and attached fonts should be in the track)*
+ - reconsider how colour mangling is expected to be done.
+    - If/When we support not-axis-aligned gradients, API users would need to mangle each pixel individually. THis is costly and if we could mangle just the two source colours instead, it would be more efficient.
+    - If/When we support including raster images (either via raster emoji or actual `Image` events), we’d need to mangle each pixel individually, which is costly regardless of who does it.
+        If we exclude those from colour mangling, we might still need to convert from the image’s native colourspace — or disallow non-sRGB (but HDR images?)
  - drop all deprecated API
