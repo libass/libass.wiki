@@ -33,7 +33,8 @@ to apply either selectively by default, or fully match `ass_set_style_overrides`
        *(But how should the glyph's colour interact with colours specified by ASS? They are not supported by VSFilter)*
  - reconsider memory fonts being in `ASS_Library` *(all other font stuff in in the renderer and attached fonts should be in the track)*
  - reconsider how colour mangling is expected to be done.
-    - If/When we support not-axis-aligned gradients, API users would need to mangle each pixel individually. THis is costly and if we could mangle just the two source colours instead, it would be more efficient.
+    - If/When we support not-axis-aligned gradients, API users would need to mangle each pixel individually. This is costly and if we could mangle just the two source colours instead, it would be more efficient. To avoid needing to keep up with all possible colourspaces, could get callback from API user.
     - If/When we support including raster images (either via raster emoji or actual `Image` events), we’d need to mangle each pixel individually, which is costly regardless of who does it.
         If we exclude those from colour mangling, we might still need to convert from the image’s native colourspace — or disallow non-sRGB (but HDR images?)
+ - explicitly require log callbacks to not use thread-local storage, or perhaps even be fully thread-safe
  - drop all deprecated API
