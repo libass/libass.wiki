@@ -415,6 +415,10 @@ While `\kt` is (the only tag) added by v4++ and several tags described by Aegisu
 renderers will accept and process them in any VSFilter-flavoured SSAv4, ASS or v4++ file — regardless
 of whether it already existed in this base format version.
 
+No rendered tag will ever start with a tilde.
+Because of this, third-party applications may use tags of the form `\~mynamespace~mytag(myvalue1,myvalue2)` to store their own metadata and be guaranteed that this will never affect rendering, provided that `mynamespace`, `mytag`, and the `myvalue`s contain none of the characters `\`, `(`, `)`, `{`, `}`.
+It is recommended that such custom tags contain no empty or whitespace-only arguments, no significant outer whitespace inside each argument, and no whitespace inside of `mynamespace` and `mytag`.
+
 ## Effects
 
 Below, all valid effect types and their arguments are listed.
